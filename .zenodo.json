@@ -1,0 +1,8 @@
+{
+  "title": "green-scheduling-audit: code, survey coding and results for 'When green scheduling backfires'",
+  "upload_type": "software",
+  "description": "Code, survey coding and result tables for B. Gurram, 'When green scheduling backfires: a critical survey and trace-driven audit of carbon-aware scheduling for AI clusters'. CPU-only trace-driven simulator replaying Helios, Alibaba spot-GPU and MIT SuperCloud GPU traces against hourly EIA-930 grid data for 14 US balancing authorities (2021-2024), with average and two marginal emission signals.",
+  "creators": [{"name": "Gurram, Bhaskar", "affiliation": "Independent Researcher"}],
+  "license": "MIT",
+  "keywords": ["carbon-aware scheduling", "marginal emissions", "GPU clusters", "data centres", "trace-driven simulation"]
+}
