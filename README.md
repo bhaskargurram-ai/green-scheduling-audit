@@ -1,5 +1,7 @@
 # green-scheduling-audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144748.svg)](https://doi.org/10.5281/zenodo.25144748)
+
 Code, survey coding and results for:
 
 > B. Gurram, *When green scheduling backfires: a critical survey and trace-driven audit of carbon-aware scheduling for AI clusters* (submitted to Sustainable Computing: Informatics and Systems).
