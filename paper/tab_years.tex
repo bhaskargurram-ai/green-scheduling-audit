@@ -1,0 +1,21 @@
+\begin{table*}[t]\centering\scriptsize
+\caption{Mean emission reduction (\%, job energy) relative to FCFS by grid year and accounting signal, averaged over 14 BAs (Helios: and over 4 clusters). Negative values are backfire.}\label{tab:years}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l*{12}{r}}\toprule
+ & \multicolumn{4}{c}{AEF accounting} & \multicolumn{4}{c}{MEF-SE accounting} & \multicolumn{4}{c}{MEF-D accounting}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Policy & 2021 & 2022 & 2023 & 2024 & 2021 & 2022 & 2023 & 2024 & 2021 & 2022 & 2023 & 2024\\\midrule
+\multicolumn{13}{l}{\emph{Helios (4 clusters)}}\\
+Defer, AEF oracle & +2.38 & +2.30 & +2.44 & +2.61 & -0.34 & -0.65 & -0.62 & -0.58 & +0.51 & +0.62 & +0.84 & +1.48\\
+Defer, AEF fc. & +1.40 & +1.32 & +1.46 & +1.43 & -0.34 & -0.67 & -0.63 & -0.59 & +0.51 & +0.62 & +0.84 & +1.45\\
+Suspend--resume, AEF fc. & +1.27 & +1.19 & +1.31 & +1.36 & -1.04 & -2.04 & -1.80 & -1.78 & +0.11 & -0.09 & +0.19 & +1.23\\
+Defer, MEF-SE & -0.33 & -0.56 & -0.33 & +0.05 & +3.39 & +3.08 & +3.23 & +3.57 & +2.42 & +2.96 & +2.34 & +2.65\\
+Defer, MEF-D & +0.14 & +0.05 & +0.25 & +0.35 & +2.13 & +1.73 & +1.61 & +1.42 & +7.18 & +7.85 & +7.50 & +8.47\\
+Agreement-gated & +0.59 & +0.40 & +0.55 & +0.75 & +1.80 & +1.53 & +1.63 & +1.85 & +3.73 & +4.23 & +3.99 & +5.32\\
+\multicolumn{13}{l}{\emph{Alibaba spot}}\\
+Defer, AEF oracle & +0.16 & +0.16 & +0.16 & +0.17 & -0.11 & -0.09 & -0.09 & -0.07 & +0.01 & +0.03 & +0.05 & +0.13\\
+Defer, AEF fc. & +0.11 & +0.10 & +0.10 & +0.12 & -0.11 & -0.10 & -0.09 & -0.08 & +0.01 & +0.03 & +0.06 & +0.13\\
+Suspend--resume, AEF fc. & +0.10 & +0.09 & +0.10 & +0.11 & -0.14 & -0.14 & -0.13 & -0.12 & -0.01 & -0.00 & +0.03 & +0.11\\
+Defer, MEF-SE & -0.02 & -0.04 & -0.04 & -0.02 & +0.22 & +0.19 & +0.22 & +0.26 & +0.10 & +0.10 & +0.16 & +0.14\\
+Defer, MEF-D & +0.02 & +0.01 & +0.02 & +0.02 & +0.16 & +0.12 & +0.13 & +0.12 & +0.55 & +0.59 & +0.57 & +0.62\\
+Agreement-gated & +0.03 & +0.03 & +0.04 & +0.05 & +0.14 & +0.11 & +0.12 & +0.14 & +0.26 & +0.32 & +0.32 & +0.38\\
+\bottomrule\end{tabular}\end{table*}

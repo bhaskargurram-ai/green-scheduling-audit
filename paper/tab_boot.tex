@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small
+\caption{Bootstrap robustness (2023, 4 Helios clusters $\times$ 14 BAs = 56 cells, 200 day-block draws of the MEF curves). ``Sig.'' = share of cells whose 95\% interval excludes zero.}\label{tab:boot}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}\toprule
+Policy & Acct. & Mean (\%) & Med. CI width & Sig. $<0$ & Sig. $>0$ & Min (\%)\\\midrule
+Defer, AEF fc. & MEF-SE & -0.61 & 0.39 & 71\% & 16\% & -3.45\\
+Defer, AEF fc. & MEF-D & +0.44 & 0.82 & 52\% & 36\% & -3.13\\
+Suspend--resume, AEF fc. & MEF-SE & -1.85 & 0.70 & 88\% & 7\% & -6.50\\
+Suspend--resume, AEF fc. & MEF-D & -1.15 & 1.49 & 64\% & 25\% & -7.65\\
+Defer, MEF-SE & MEF-SE & +2.28 & 0.45 & 0\% & 100\% & +0.23\\
+Defer, MEF-SE & MEF-D & +2.49 & 1.25 & 7\% & 86\% & -6.35\\
+Agreement-gated & MEF-SE & +0.95 & 0.29 & 23\% & 66\% & -0.49\\
+Agreement-gated & MEF-D & +3.03 & 0.71 & 0\% & 100\% & +0.34\\
+\bottomrule\end{tabular}\end{table}

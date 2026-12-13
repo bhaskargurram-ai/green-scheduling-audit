@@ -1,0 +1,7 @@
+data/
+out/*.parquet
+out/*.pkl
+out/sens/*.parquet
+out/sens/*.pkl
+__pycache__/
+*.log

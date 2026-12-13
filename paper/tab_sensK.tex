@@ -1,0 +1,24 @@
+\begin{table}[t]\centering\small
+\caption{Sensitivity to the number of Fourier harmonics $K$ in the MEF estimators (2023, 4 Helios clusters $\times$ 14 BAs). Decisions and accounting both use the re-estimated curves; $K=3$ is the main specification.}\label{tab:sensK}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrr}\toprule
+Policy & $K$ & AEF & MEF-SE & MEF-D & Neg.\ SE & Neg.\ any & Worst\\\midrule
+Defer, AEF fc. & 1 & +1.46 & -0.33 & +1.59 & 71\% & 75\% & -4.36\\
+ & 3 & +1.46 & -0.63 & +0.84 & 79\% & 79\% & -5.05\\
+ & 5 & +1.46 & -0.64 & +0.63 & 79\% & 79\% & -4.96\\
+\addlinespace
+Suspend--resume, AEF fc. & 1 & +1.31 & -1.28 & +1.85 & 88\% & 89\% & -7.84\\
+ & 3 & +1.31 & -1.80 & +0.19 & 89\% & 89\% & -10.02\\
+ & 5 & +1.31 & -1.91 & -0.39 & 89\% & 89\% & -9.79\\
+\addlinespace
+Defer, MEF-SE & 1 & -0.20 & +2.66 & +1.29 & 0\% & 71\% & -9.20\\
+ & 3 & -0.33 & +3.23 & +2.34 & 0\% & 77\% & -6.37\\
+ & 5 & -0.33 & +3.35 & +1.85 & 0\% & 79\% & -7.51\\
+\addlinespace
+Defer, MEF-D & 1 & +0.42 & +1.07 & +5.81 & 36\% & 57\% & -4.71\\
+ & 3 & +0.25 & +1.61 & +7.50 & 16\% & 48\% & -2.82\\
+ & 5 & +0.21 & +1.60 & +7.47 & 20\% & 52\% & -3.45\\
+\addlinespace
+Agreement gate & 1 & +0.52 & +1.45 & +3.00 & 0\% & 16\% & -0.29\\
+ & 3 & +0.55 & +1.63 & +3.99 & 0\% & 16\% & -0.44\\
+ & 5 & +0.58 & +1.68 & +3.79 & 0\% & 20\% & -0.41\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}

@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\small
+\caption{US check with the MIT SuperCloud GPU trace (448 GPUs, 2021). Left: mean reduction relative to FCFS (\%) over 56 cases (14 BAs $\times$ 4 grid years), backfire shares, worst case and added mean wait (h). Right: the native replay, in which the real 2021 jobs run on their own grid (ISO New England) in their own hours.}\label{tab:sc}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}\toprule
+ & \multicolumn{7}{c}{All BAs and years (56 cases)} & \multicolumn{3}{c}{Native: ISNE 2021}\\\cmidrule(lr){2-8}\cmidrule(lr){9-11}
+Policy & AEF & MEF-SE & MEF-D & Neg.\ SE & Neg.\ any & Worst & Wait & AEF & MEF-SE & MEF-D\\\midrule
+Defer, AEF oracle & +2.72 & -0.87 & +0.96 & 75\% & 77\% & -5.08 & 9.1 & +2.67 & -2.55 & -2.36\\
+Defer, AEF forecast & +1.61 & -0.88 & +0.94 & 75\% & 79\% & -5.18 & 9.0 & +1.80 & -2.58 & -2.38\\
+Suspend--resume, AEF forecast & +1.68 & -2.13 & +0.24 & 88\% & 91\% & -9.45 & 6.9 & +1.67 & -5.00 & -4.54\\
+Defer, MEF-SE & -0.38 & +3.54 & +2.84 & 0\% & 79\% & -5.81 & 9.7 & -1.15 & +3.87 & +3.69\\
+Defer, MEF-D & +0.20 & +1.80 & +8.51 & 23\% & 61\% & -2.56 & 9.5 & -0.85 & +3.61 & +4.17\\
+AEF-fc deferral, margin $\delta=0.1$ & +0.95 & -0.48 & +0.80 & 77\% & 80\% & -3.31 & 4.1 & +0.82 & -1.62 & -1.42\\
+Agreement gate & +0.61 & +1.72 & +4.42 & 0\% & 16\% & -0.20 & 5.3 & +0.41 & +1.38 & +1.67\\
+Agreement gate, $\delta=0.1$ & +0.14 & +0.52 & +0.80 & 0\% & 25\% & -0.07 & 0.6 & -0.02 & +0.11 & +0.14\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table*}

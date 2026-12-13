@@ -1,0 +1,38 @@
+radovanovic2022	Carbon-Aware Computing for Datacenters	10.1109/TPWRS.2022.3173250
+wiesner2021	Let's Wait Awhile: How Temporal Workload Shifting Can Reduce Carbon Emissions in the Cloud	10.1145/3464298.3493399
+sukprasert2024limits	On the Limitations of Carbon-Aware Temporal and Spatial Workload Shifting in the Cloud	10.1145/3627703.3650079
+sukprasert2024signals	On the Implications of Choosing Average versus Marginal Carbon Intensity Signals on Carbon-aware Optimizations	10.1145/3632775.3661953
+hanafy2023carbonscaler	CarbonScaler: Leveraging Cloud Workload Elasticity for Optimizing Carbon-Efficiency	10.1145/3626788
+souza2023ecovisor	Ecovisor: A Virtual Energy System for Carbon-Efficient Applications	10.1145/3575693.3575709
+acun2023carbonexplorer	Carbon Explorer: A Holistic Framework for Designing Carbon Aware Datacenters	10.1145/3575693.3575754
+li2023clover	Clover: Toward Sustainable AI with Carbon-Aware Machine Learning Inference Service	10.1145/3581784.3607034
+lin2023adapting	Adapting Datacenter Capacity for Greener Datacenters and Grid	10.1145/3575813.3595197
+bashir2024sunk	The Sunk Carbon Fallacy: Rethinking Carbon Footprint Metrics for Effective Carbon-Aware Scheduling	10.1145/3698038.3698542
+li2024uncertainty	Uncertainty-Aware Decarbonization for Datacenters	10.1145/3727200.3727221
+hanafy2024gaia	Going Green for Less Green: Optimizing the Cost of Reducing Cloud Carbon Emissions	10.1145/3620666.3651374
+lechowicz2025pcaps	Carbon- and Precedence-Aware Scheduling for Data Processing Clusters	10.1145/3718958.3750478
+souza2023casper	CASPER: Carbon-Aware Scheduling and Provisioning for Distributed Web Services	10.1145/3634769.3634812
+chadha2023greencourier	GreenCourier: Carbon-Aware Scheduling for Serverless Functions	10.1145/3631295.3631396
+jiang2024ecolife	EcoLife: Carbon-Aware Serverless Function Scheduling for Sustainable Computing	10.1109/SC41406.2024.00018
+wiesner2022cucumber	Cucumber: Renewable-Aware Admission Control for Delay-Tolerant Cloud and Edge Workloads	10.1007/978-3-031-12597-3_14
+lindberg2022geo	Using geographic load shifting to reduce carbon emissions	10.1016/j.epsr.2022.108586
+zheng2020curtailment	Mitigating Curtailment and Carbon Emissions through Load Migration between Data Centers	10.1016/j.joule.2020.08.001
+riepin2024truly	Spatio-temporal load shifting for truly clean computing	10.1016/j.adapen.2024.100202
+dodge2022measuring	Measuring the Carbon Intensity of AI in Cloud Instances	10.1145/3531146.3533234
+maji2022carboncast	CarbonCast: Multi-Day Forecasting of Grid Carbon Intensity	10.1145/3563357.3564079
+piontek2023k8s	Carbon emission-aware job scheduling for Kubernetes deployments	10.1007/s11227-023-05506-7
+james2019lowcarbon	A Low Carbon Kubernetes Scheduler	
+qiu2024caspian	Caspian: A Carbon-aware Workload Scheduler in Multi-Cluster Kubernetes Environments	10.1109/MASCOTS64422.2024.10786568
+li2023hpc	Toward Sustainable HPC: Carbon Footprint Estimation and Environmental Implications of HPC Systems	10.1145/3581784.3607035
+zhang2025tpwrs	Carbon-Aware Computing for Data Centers with Probabilistic Performance Guarantees	10.1109/TPWRS.2025.3630499
+attenni2026suscom	Spatio-temporal shifting to reduce carbon, water, and land use footprints of cloud workloads	10.1016/j.suscom.2026.101498
+zhai2025f2s	F2S-WSS: A forecast-driven two-stage workload scheduling scheme for carbon-aware geo-distributed data centers with wind power integration	10.1016/j.suscom.2025.101216
+liow2026cara	CARA: Adaptive scheduling for carbon-efficient workload orchestration in distributed cloud systems	10.1016/j.suscom.2026.101407
+chen2024suscom	Spatio-temporal management of renewable energy consumption, carbon emissions, and cost in data centers	10.1016/j.suscom.2023.100950
+sharma2021suscom	Scheduling computing loads for improved utilization of solar energy	10.1016/j.suscom.2021.100592
+li2026evidence	Evidence-gated carbon accounting for sustainable workload relocation in geo-distributed computing systems	10.1016/j.suscom.2026.101511
+zhai2026rebase	ReBase: Prediction-driven scheduling with baseline-guided online correction for renewable-aware geo-distributed data centers	10.1016/j.suscom.2026.101470
+bostandoost2024algsel	Data-driven Algorithm Selection for Carbon-Aware Scheduling	10.1145/3727200.3727222
+west2025workflows	Exploring the Potential of Carbon-Aware Execution for Scientific Workflows	10.1109/CCGRID64434.2025.00056
+hall2021guide	A Guide to Reducing Carbon Emissions through Data Center Geographical Load Shifting	10.1145/3447555.3466582
+knittel2026flex	Flexible data centers reduce power system costs but can increase emissions	10.1016/j.isci.2026.116497

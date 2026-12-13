@@ -1,0 +1,37 @@
+\begin{sidewaystable}\centering\scriptsize
+\caption{Coding of the 32 surveyed studies. Src: FT = coded from full text, AB = abstract/landing page only. Signal: A = average, M = marginal (commercial), A+M = both, L = locational marginal from power-flow models, R = renewable availability/excess, cost = cost-optimal dispatch. XS = outcomes evaluated with a signal other than the decision signal; Idle = idle/static power in the energy model; Emb = embodied carbon of capacity; Cap = finite capacity or contention; Fc = forecast error (O = oracle only); Tr = real workload trace (S = synthetic from trace statistics); GPU = AI/GPU workload; Fb = grid feedback. Y = modelled, P = partly or discussed only, -- = not modelled, n.r. = not reported in the abstract.}\label{tab:survey}
+\begin{adjustbox}{max width=\textheight}\begin{tabular}{llllllllllllll}\toprule
+Study & Venue & Year & Src & Scope & Signal & XS & Idle & Emb & Cap & Fc & Tr & GPU & Fb\\\midrule
+Google CICS \citep{radovanovic2022} & IEEE TPWRS & 2022 & FT & temporal & A & -- & -- & -- & Y & Y & Y & -- & --\\
+Let's Wait Awhile \citep{wiesner2021} & Middleware & 2021 & FT & temporal & A & -- & -- & -- & -- & Y & S & -- & --\\
+Limits of shifting \citep{sukprasert2024limits} & EuroSys & 2024 & FT & spatio-temporal & A & -- & P & P & Y & Y & Y & -- & --\\
+Average vs marginal \citep{sukprasert2024signals} & e-Energy & 2024 & AB & spatio-temporal & A+M & Y & -- & -- & -- & -- & -- & -- & --\\
+CarbonScaler \citep{hanafy2023carbonscaler} & POMACS/SIGMETRICS & 2023 & FT & elastic scaling & A & -- & -- & P & P & Y & -- & Y & --\\
+Ecovisor \citep{souza2023ecovisor} & ASPLOS & 2023 & FT & energy system virtualisation & A & -- & P & -- & P & -- & -- & P & --\\
+Carbon Explorer \citep{acun2023carbonexplorer} & ASPLOS & 2023 & AB & capacity+shifting design & R & -- & -- & Y & Y & -- & Y & -- & --\\
+Clover \citep{li2023clover} & SC & 2023 & FT & inference serving & A & -- & -- & P & P & O & Y & Y & --\\
+Capacity adaptation (PlanShare) \citep{lin2023adapting} & e-Energy & 2023 & FT & capacity shifting & A & -- & -- & -- & Y & P & P & -- & Y\\
+Sunk carbon fallacy \citep{bashir2024sunk} & SoCC & 2024 & FT & placement & M & -- & Y & Y & Y & -- & Y & -- & --\\
+Uncertainty-aware decarbonization \citep{li2024uncertainty} & EIR (HotCarbon) & 2024 & FT & spatio-temporal & A & -- & -- & -- & -- & Y & Y & -- & --\\
+PCAPS \citep{lechowicz2025pcaps} & SIGCOMM & 2025 & FT & DAG scheduling & A & -- & P & -- & Y & P & Y & -- & --\\
+CASPER \citep{souza2023casper} & IGSC & 2023 & FT & web services & A & -- & -- & -- & P & P & P & -- & --\\
+GreenCourier \citep{chadha2023greencourier} & WoSC & 2023 & FT & serverless & M & -- & -- & -- & -- & -- & Y & -- & --\\
+EcoLife \citep{jiang2024ecolife} & SC & 2024 & FT & serverless & A & -- & P & Y & P & O & Y & -- & --\\
+Cucumber \citep{wiesner2022cucumber} & Euro-Par & 2022 & FT & admission control & R & -- & Y & -- & Y & Y & Y & Y & --\\
+Geographic load shifting \citep{lindberg2022geo} & EPSR & 2022 & FT & spatial & L & Y & -- & -- & Y & -- & -- & -- & Y\\
+Guide to geo shifting \citep{hall2021guide} & e-Energy & 2021 & FT & spatial & L & Y & -- & -- & Y & -- & -- & -- & Y\\
+Truly clean computing \citep{riepin2024truly} & Adv. Appl. Energy & 2024 & FT & spatio-temporal & R & -- & -- & -- & Y & -- & -- & -- & Y\\
+Carbon intensity of AI \citep{dodge2022measuring} & FAccT & 2022 & FT & pause/shift ML jobs & M & -- & -- & P & -- & O & -- & Y & --\\
+Probabilistic guarantees \citep{zhang2025tpwrs} & IEEE TPWRS & 2025 & FT & spatio-temporal & A & -- & Y & -- & Y & Y & Y & -- & --\\
+Carbon/water/land shifting \citep{attenni2026suscom} & SUSCOM & 2026 & FT & spatio-temporal & A & -- & -- & P & P & Y & Y & -- & --\\
+Scientific workflows \citep{west2025workflows} & CCGrid & 2025 & FT & temporal & A+M & Y & -- & -- & -- & -- & Y & -- & --\\
+Flexible DCs and the grid \citep{senga2026flex} & iScience & 2026 & AB & system model & cost & -- & -- & -- & Y & -- & -- & -- & Y\\
+CARA \citep{liow2026cara} & SUSCOM & 2026 & AB & spatio-temporal & M & -- & n.r. & n.r. & n.r. & n.r. & -- & -- & --\\
+F2S-WSS \citep{zhai2025f2s} & SUSCOM & 2025 & AB & spatial & R & -- & n.r. & n.r. & n.r. & Y & Y & -- & --\\
+ESTS \citep{chen2024suscom} & SUSCOM & 2024 & AB & spatio-temporal & R & -- & n.r. & n.r. & n.r. & n.r. & Y & -- & --\\
+Evidence-gated relocation \citep{li2026evidence} & SUSCOM & 2026 & AB & spatial & A & P & n.r. & n.r. & n.r. & P & -- & -- & --\\
+GAIA \citep{hanafy2024gaia} & ASPLOS & 2024 & AB & temporal (cost) & A & -- & P & n.r. & Y & n.r. & n.r. & -- & --\\
+CO2-aware Kubernetes \citep{piontek2023k8s} & J. Supercomputing & 2023 & AB & temporal & A & -- & n.r. & n.r. & n.r. & Y & Y & -- & --\\
+FTL algorithm selection \citep{bostandoost2024algsel} & EIR (HotCarbon) & 2024 & AB & temporal & A & -- & n.r. & n.r. & n.r. & Y & Y & -- & --\\
+Cascading MEF (EV analogue) \citep{martin2025cascading} & Nat. Commun. & 2025 & AB & EV charging & A+M & Y & -- & -- & -- & Y & Y & -- & Y\\
+\bottomrule\end{tabular}\end{adjustbox}\end{sidewaystable}

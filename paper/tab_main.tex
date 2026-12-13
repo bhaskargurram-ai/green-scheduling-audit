@@ -1,0 +1,12 @@
+\begin{table*}[t]\centering\small
+\caption{Main audit results: mean emission reduction relative to FCFS over 224 cases (4 Helios clusters $\times$ 14 BAs $\times$ 4 grid years, $W=24$\,h). Columns 2--4 account job energy with each signal; ``Facility'' adds always-on idle power. ``Backfire'' is the share of cases with a negative reduction under MEF-SE, and under at least one of the three signals. Waits are added hours relative to FCFS.}\label{tab:main}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}\toprule
+ & \multicolumn{3}{c}{Job-energy reduction (\%)} & \multicolumn{2}{c}{Facility (\%)} & \multicolumn{2}{c}{Backfire share} & Worst & \multicolumn{2}{c}{Added wait (h)}\\\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){10-11}
+Policy (decision signal) & AEF & MEF-SE & MEF-D & AEF & MEF-SE & MEF-SE & any & case (\%) & mean & p95 infl.\\\midrule
+Defer, AEF oracle & +2.43 & -0.55 & +0.86 & +1.67 & -0.38 & 73\% & 79\% & -5.1 & 3.2 & 7.0\\
+Defer, AEF forecast & +1.40 & -0.56 & +0.85 & +0.96 & -0.38 & 72\% & 79\% & -5.0 & 3.2 & 6.9\\
+Suspend--resume, AEF forecast & +1.28 & -1.67 & +0.36 & +0.88 & -1.14 & 88\% & 91\% & -10.0 & 4.7 & 12.9\\
+Defer, MEF-SE & -0.29 & +3.32 & +2.59 & -0.20 & +2.27 & 0\% & 76\% & -7.3 & 3.2 & 5.6\\
+Defer, MEF-D & +0.20 & +1.72 & +7.75 & +0.14 & +1.18 & 23\% & 59\% & -3.6 & 3.0 & 4.8\\
+Agreement-gated (this work) & +0.57 & +1.70 & +4.32 & +0.39 & +1.17 & 0\% & 20\% & -0.5 & 2.0 & 4.9\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table*}

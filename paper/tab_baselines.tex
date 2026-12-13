@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{Is the gate just conservatism? Margin-only and two-signal baselines versus the three-signal agreement gate (2023, 4 Helios clusters $\times$ 14 BAs = 56 cases). Mean reduction relative to FCFS (\%), share of cases with a negative reduction under MEF-SE and under any signal, worst single case (\%), and added mean wait (h).}\label{tab:baselines}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrr}\toprule
+Policy & AEF & MEF-SE & MEF-D & Neg.\ SE & Neg.\ any & Worst & Wait\\\midrule
+AEF-fc deferral, $\delta=0$ & +1.46 & -0.63 & +0.84 & 79\% & 79\% & -5.05 & 3.20\\
+AEF-fc deferral, $\delta=0.05$ & +1.06 & -0.41 & +0.93 & 79\% & 79\% & -4.08 & 2.34\\
+AEF-fc deferral, $\delta=0.1$ & +0.78 & -0.27 & +0.81 & 79\% & 79\% & -2.91 & 1.50\\
+AEF-fc deferral, $\delta=0.2$ & +0.46 & -0.09 & +0.51 & 71\% & 71\% & -2.05 & 0.64\\
+AEF-fc + MEF-SE agreement, $\delta=0$ & +0.69 & +1.84 & +1.89 & 0\% & 25\% & -4.22 & 2.55\\
+AEF-fc + MEF-SE agreement, $\delta=0.1$ & +0.16 & +0.65 & +0.42 & 0\% & 32\% & -3.25 & 0.30\\
+Three-signal gate, $\delta=0$ & +0.55 & +1.63 & +3.99 & 0\% & 16\% & -0.44 & 1.99\\
+Three-signal gate, $\delta=0.1$ & +0.13 & +0.56 & +0.79 & 0\% & 20\% & -0.05 & 0.19\\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
