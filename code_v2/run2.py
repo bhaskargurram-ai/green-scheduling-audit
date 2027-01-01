@@ -80,5 +80,5 @@ if __name__=="__main__":
     with Pool(int(os.environ.get("NP",4))) as p:
         for r in p.imap(job,cfg,chunksize=8): res.append(r)
     tag=os.environ.get("OUTTAG","")
-    pd.DataFrame(res).to_csv(f"{ROOT}/out_v2/res_{exp}_{'_'.join(map(str,years))}{tag}.csv",index=False)
+    pd.DataFrame(res).to_csv(ROOT+f"/out_v2/res_{exp}{tag}.csv",index=False)
     print(exp,len(cfg),"runs",round(time.time()-t),"s")
