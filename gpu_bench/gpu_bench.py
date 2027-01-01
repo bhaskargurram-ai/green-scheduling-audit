@@ -18,6 +18,7 @@ Power is sampled from nvidia-smi every 100 ms (GPU power only on GB10) and from
 any hwmon power sensors present (e.g. system DC input). Inputs are synthetic
 random tokens/images: power and throughput do not depend on data content.
 """
+DEV = __import__("os").environ.get("BENCH_DEV", "cuda")
 import argparse, json, os, socket, subprocess, sys, threading, time, glob, platform
 
 # ---------------------------------------------------------------- sampling
@@ -25,10 +26,13 @@ class Sampler:
     def __init__(self, path):
         self.f = open(path, "w"); self.f.write("t,src,key,value\n")
         self.stop = False; self.lock = threading.Lock()
-        self.smi = subprocess.Popen(
+        try:
+          self.smi = subprocess.Popen(
             ["nvidia-smi", "--query-gpu=power.draw,utilization.gpu,clocks.sm,temperature.gpu,memory.used",
              "--format=csv,noheader,nounits", "-lms", "100"],
             stdout=subprocess.PIPE, text=True, bufsize=1)
+        except FileNotFoundError:
+          self.smi = None; print("nvidia-smi not found: no GPU power samples", file=sys.stderr)
         self.hw = []
         for d in glob.glob("/sys/class/hwmon/hwmon*"):
             name = open(d + "/name").read().strip() if os.path.exists(d + "/name") else d
@@ -36,7 +40,7 @@ class Sampler:
                 lab = p.replace("_input", "_label")
                 lab = open(lab).read().strip() if os.path.exists(lab) else os.path.basename(p)
                 self.hw.append((f"{name}:{lab}", p))
-        threading.Thread(target=self._smi, daemon=True).start()
+        if self.smi: threading.Thread(target=self._smi, daemon=True).start()
         threading.Thread(target=self._hwmon, daemon=True).start()
 
     def _w(self, t, src, key, v):
@@ -59,16 +63,17 @@ class Sampler:
             time.sleep(0.1)
 
     def close(self):
-        self.stop = True; time.sleep(0.3); self.smi.terminate()
+        self.stop = True; time.sleep(0.3)
+        if self.smi: self.smi.terminate()
         with self.lock: self.f.close()
 
 # ---------------------------------------------------------------- workloads
 def build(wl, torch):
     import torch.nn as nn
-    dev = "cuda"
+    dev = DEV
     if wl.startswith("lm"):
         size = {"lm124m": (12, 768, 12), "lm760m": (24, 1536, 16)}[wl.split("_")[0]]
-        L, D, H = size; V, T = 50304, 1024
+        L, D, H = size; V, T = 50304, int(os.environ.get("BENCH_SEQ", 1024))
         class Block(nn.Module):
             def __init__(s):
                 super().__init__(); s.l1 = nn.LayerNorm(D); s.l2 = nn.LayerNorm(D)
@@ -86,7 +91,7 @@ def build(wl, torch):
             def forward(s, idx):
                 return s.head(s.ln(s.blocks(s.emb(idx) + s.pos[:, :idx.size(1)])))
         model = LM().to(dev)
-        B = 8 if wl.startswith("lm124m") else 4
+        B = int(os.environ.get("BENCH_B", 8 if wl.startswith("lm124m") else 4))
         def batch(): return torch.randint(0, V, (B, T), device=dev)
         def loss_fn(out, x): return nn.functional.cross_entropy(out[:, :-1].reshape(-1, V).float(), x[:, 1:].reshape(-1))
         items = B * T  # tokens per step
@@ -103,7 +108,7 @@ def build(wl, torch):
     if not train: model.eval()
     def step():
         x = batch()
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with torch.autocast(DEV, dtype=torch.bfloat16):
             if train:
                 out = model(x); loss = loss_fn(out, x)
                 opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
@@ -116,20 +121,22 @@ def worker(a):
     import torch
     ev = lambda **k: print(json.dumps(dict(t=time.time(), **k)), flush=True)
     ev(e="proc_start")
+    global sync
+    sync = torch.cuda.synchronize if DEV == "cuda" else (lambda: None)
     torch.manual_seed(0)
     model, opt, step, items = build(a.wl, torch)
     ev(e="built", params=sum(p.numel() for p in model.parameters()))
     if a.mode == "restore":
-        sd = torch.load(a.ckpt, map_location="cuda", weights_only=False)
+        sd = torch.load(a.ckpt, map_location=DEV, weights_only=False)
         model.load_state_dict(sd["model"])
         if opt is not None and sd.get("opt"): opt.load_state_dict(sd["opt"])
-        torch.cuda.synchronize(); ev(e="loaded")
+        sync(); ev(e="loaded")
     target = a.target_rate
     t0 = time.time(); n = 0; win = []; ev(e="run_start")
     while True:
         step(); n += 1
         if n % 5 == 0:
-            torch.cuda.synchronize(); t = time.time(); win.append((t, n))
+            sync(); t = time.time(); win.append((t, n))
             ev(e="tick", n=n)
             if a.mode == "restore" and target:
                 w = [x for x in win if x[0] >= t - 5.0]
@@ -137,7 +144,7 @@ def worker(a):
                     ev(e="steady_reached", n=n); break
                 if t - t0 > 600: ev(e="restore_timeout", n=n); break
             elif t - t0 >= a.seconds: break
-    torch.cuda.synchronize(); ev(e="run_end", n=n, items_per_step=items)
+    sync(); ev(e="run_end", n=n, items_per_step=items)
     if a.mode == "run" and a.ckpt:
         ev(e="ckpt_start")
         sd = {"model": model.state_dict(), "opt": opt.state_dict() if opt is not None else None}
@@ -178,21 +185,25 @@ def main_run(a):
         t = time.time(); time.sleep(a.idle); ph("idle", t, time.time(), rep=0)
         for rep in range(1, a.reps + 1):
             for wl in a.workloads:
-                ck = f"{ckdir}/ckpt_{wl}.pt"
-                evs = run_proc(["--wl", wl, "--mode", "run", "--seconds", str(a.steady + 30), "--ckpt", ck], log)
-                r, s0, s1 = rate(evs); g = {e["e"]: e for e in evs}
-                ph("launch", g["proc_start"]["t"], g["run_start"]["t"], wl=wl, rep=rep)
-                ph("steady", s0, s1, wl=wl, rep=rep, steps_per_s=r, items_per_step=g["run_end"]["items_per_step"])
-                ph("ckpt", g["ckpt_start"]["t"], g["ckpt_end"]["t"], wl=wl, rep=rep, bytes=g["ckpt_end"]["bytes"])
-                t = time.time(); time.sleep(a.gap); ph("gap", t, time.time(), wl=wl, rep=rep)
-                evs = run_proc(["--wl", wl, "--mode", "restore", "--ckpt", ck, "--target_rate", str(r)], log)
-                g = {e["e"]: e for e in evs}
-                end = g.get("steady_reached", g.get("restore_timeout", g["run_end"]))
-                ph("restore", g["proc_start"]["t"], end["t"], wl=wl, rep=rep, reached="steady_reached" in g,
-                   t_loaded=g["loaded"]["t"], t_run_start=g["run_start"]["t"])
-                t = time.time(); time.sleep(a.gap); ph("gap2", t, time.time(), wl=wl, rep=rep)
-                json.dump(dict(phases=phases, procs=log), open(f"{a.out}/phases.json", "w"), indent=1)
-                os.remove(ck) if os.path.exists(ck) and not a.keep_ckpt else None
+                try:
+                  ck = f"{ckdir}/ckpt_{wl}.pt"
+                  evs = run_proc(["--wl", wl, "--mode", "run", "--seconds", str(a.steady + 30), "--ckpt", ck], log)
+                  r, s0, s1 = rate(evs); g = {e["e"]: e for e in evs}
+                  ph("launch", g["proc_start"]["t"], g["run_start"]["t"], wl=wl, rep=rep)
+                  ph("steady", s0, s1, wl=wl, rep=rep, steps_per_s=r, items_per_step=g["run_end"]["items_per_step"])
+                  ph("ckpt", g["ckpt_start"]["t"], g["ckpt_end"]["t"], wl=wl, rep=rep, bytes=g["ckpt_end"]["bytes"])
+                  t = time.time(); time.sleep(a.gap); ph("gap", t, time.time(), wl=wl, rep=rep)
+                  evs = run_proc(["--wl", wl, "--mode", "restore", "--ckpt", ck, "--target_rate", str(r)], log)
+                  g = {e["e"]: e for e in evs}
+                  end = g.get("steady_reached", g.get("restore_timeout", g["run_end"]))
+                  ph("restore", g["proc_start"]["t"], end["t"], wl=wl, rep=rep, reached="steady_reached" in g,
+                     t_loaded=g["loaded"]["t"], t_run_start=g["run_start"]["t"])
+                  t = time.time(); time.sleep(a.gap); ph("gap2", t, time.time(), wl=wl, rep=rep)
+                  json.dump(dict(phases=phases, procs=log), open(f"{a.out}/phases.json", "w"), indent=1)
+                  os.remove(ck) if os.path.exists(ck) and not a.keep_ckpt else None
+                except Exception as ex:
+                  print(f'workload {wl} rep {rep} failed: {ex!r}', file=sys.stderr)
+                  phases.append(dict(phase='error', t0=time.time(), t1=time.time(), wl=wl, rep=rep, err=repr(ex)))
         t = time.time(); time.sleep(a.idle); ph("idle", t, time.time(), rep=99)
     finally:
         S.close()
@@ -221,6 +232,8 @@ def summarize(out):
     json.dump(res, open(f"{out}/phase_energy.json", "w"), indent=1)
     # compact summary for the paper (GPU power sensor)
     g = [r for r in res if r["sensor"] == "smi:power_w"]
+    if not g:  # no GPU power sensor: keep timings only
+        g = [dict(p, sensor=None, dur_s=p["t1"] - p["t0"], energy_j=None, mean_w=None) for p in phases]
     idle = [r["mean_w"] for r in g if r["phase"] in ("idle", "gap", "gap2") and r["mean_w"]]
     summ = dict(host=socket.gethostname(), idle_w_median=st.median(idle) if idle else None, workloads={})
     for wl in sorted({r.get("wl") for r in g if r.get("wl")}):

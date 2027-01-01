@@ -1,0 +1,15 @@
+GPU power benchmark for the green-scheduling paper: how to run on the DGX Sparks
+
+1. Copy this folder (gpu_bench) to each DGX Spark, e.g. unzip gpu_bench.zip in your home folder.
+2. Make sure nothing else is running on the Spark (no training, no inference server).
+3. In a terminal on the Spark:
+       cd ~/gpu_bench
+       bash run_on_spark.sh
+   It checks the GPU, runs a 2-minute smoke test, then the full run (about 1 hour).
+   If no local PyTorch is found it uses NVIDIA's PyTorch container (needs docker; the first pull is large).
+4. When it prints "Done", send back the file gpu_results_<hostname>.zip (or .tgz) from that folder.
+   Run it on all three Sparks at the same time if you can: three machines give three independent replicates.
+
+If it stops with an error, send the last 30 lines of the terminal output instead.
+If the health check shows GPU power stuck around 5-15 W at full load, power-cycle the Spark
+(shut down, unplug for 2 minutes) and run again: that is a known GB10 issue.
