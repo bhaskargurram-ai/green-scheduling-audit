@@ -140,6 +140,7 @@ def worker(a):
             ev(e="tick", n=n)
             if a.mode == "restore" and target:
                 w = [x for x in win if x[0] >= t - 5.0]
+                if len(w) < 2: w = win[-2:]
                 if t - t0 > 5.0 and len(w) > 1 and (w[-1][1] - w[0][1]) / (w[-1][0] - w[0][0]) >= 0.95 * target:
                     ev(e="steady_reached", n=n); break
                 if t - t0 > 600: ev(e="restore_timeout", n=n); break
