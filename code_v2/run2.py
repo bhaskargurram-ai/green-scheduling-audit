@@ -28,14 +28,16 @@ def job(a):
         out=simulate(tr["sub"],tr["dur"],tr["gpus"],flex,C,S[ba]["aef"],0,0.0,ovh,T)
     elif pol=="gated":
         fc=S[ba]["aef_ml"] if dec.endswith("_ml") else S[ba]["aef_fc"]; d0=dec.replace("_ml","")
+        sfx="_lag3" if "_lag3" in d0 else ("_lag" if "_lag" in d0 else ""); d0=d0.replace("_lag3","").replace("_lag","")
         if d0.startswith("margin_"): sig=np.stack([fc]); delta=float(d0.split("_")[1])
         elif d0.startswith("pair_"): sig=np.stack([fc,S[ba]["mef_SE"]]); delta=float(d0.split("_")[1])
         else:
-            sig=np.stack([fc,S[ba]["mef_SE"],S[ba]["mef_D"]]); delta=float(d0.split("_")[1]) if "_" in d0 else 0.0
+            sig=np.stack([fc,S[ba]["mef_SE"+sfx],S[ba]["mef_D"+sfx]]); delta=float(d0.split("_")[1]) if "_" in d0 else 0.0
         out=simulate_gated(tr["sub"],tr["dur"],tr["gpus"],flex,C,sig,delta,float(W),T)
     else:
         sigd={"aef_or":S[ba]["aef"],"aef_fc":S[ba]["aef_fc"],"aef_wk":S[ba]["aef_wk"],"aef_ml":S[ba]["aef_ml"],
-              "mef_SE":S[ba]["mef_SE"],"mef_D":S[ba]["mef_D"]}[dec]
+              "mef_SE":S[ba]["mef_SE"],"mef_D":S[ba]["mef_D"],
+              "mef_SE_lag":S[ba].get("mef_SE_lag"),"mef_D_lag":S[ba].get("mef_D_lag")}[dec]
         out=simulate(tr["sub"],tr["dur"],tr["gpus"],flex,C,sigd,{"defer":1,"interrupt":2}[pol],float(W),ovh,T)
     occ,st,fi,ns=out; t1=int(tr["end"])+24*7; ok=st>=0
     wait=(st-tr["sub"])[ok]; inflex=(~flex)[ok]
@@ -58,6 +60,14 @@ if __name__=="__main__":
             for name in TRN:
                 for ba in BAS:
                     for pol,dec in POL: cfg.append((name,ba,pol,dec,24,y,OVH))
+    elif exp=="lag":   # decision MEFs fitted on the previous year only (no look-ahead)
+        LAGPOL=[("fcfs","none"),("gated","consensus_lag"),("gated","consensus_lag_ml"),("gated","consensus_lag_0.1"),
+                ("defer","mef_SE_lag"),("defer","mef_D_lag")]
+        if os.environ.get("LAG3"): LAGPOL=[("fcfs","none"),("gated","consensus_lag3"),("gated","consensus_lag3_ml")]
+        for y in years:
+            for name in TRN:
+                for ba in BAS:
+                    for pol,dec in LAGPOL: cfg.append((name,ba,pol,dec,24,y,OVH))
     elif exp=="ovh":   # measured-overhead sensitivity (suspend-resume)
         for y in years:
             for name in TRN:
@@ -70,5 +80,5 @@ if __name__=="__main__":
     with Pool(int(os.environ.get("NP",4))) as p:
         for r in p.imap(job,cfg,chunksize=8): res.append(r)
     tag=os.environ.get("OUTTAG","")
-    pd.DataFrame(res).to_csv(ROOT+f"/out_v2/res_{exp}{tag}.csv",index=False)
+    pd.DataFrame(res).to_csv(f"{ROOT}/out_v2/res_{exp}_{'_'.join(map(str,years))}{tag}.csv",index=False)
     print(exp,len(cfg),"runs",round(time.time()-t),"s")

@@ -15,6 +15,8 @@ def _load():
         if os.path.exists(fc):
             f=pd.read_parquet(fc); s=s.merge(f,on=["ba","lt"],how="left")
         else: s["aef_ml"]=np.nan
+        lg=O+"signals_lag.parquet"
+        if os.path.exists(lg): s=s.merge(pd.read_parquet(lg),on=["ba","lt"],how="left")
         _S=s
     return _S
 def signals(year):
@@ -23,7 +25,8 @@ def signals(year):
     s=s[(s["lt"]>=idx[0])&(s["lt"]<=idx[-1])]
     out={}
     for ba,g in s.groupby("ba"):
-        g=g.groupby("lt")[["aef","mef_D","mef_SE","aef_ml"]].mean().reindex(idx)
+        LC=[c for c in ["mef_SE_lag","mef_D_lag","mef_SE_lag3","mef_D_lag3"] if c in g]
+        g=g.groupby("lt")[["aef","mef_D","mef_SE","aef_ml"]+LC].mean().reindex(idx)
         g[["aef","mef_D","mef_SE"]]=g[["aef","mef_D","mef_SE"]].interpolate(limit=3).ffill().bfill()
         k=24*8
         out[ba]={c:np.clip(g[c].values[k:],0,None) for c in ["aef","mef_D","mef_SE"]}
@@ -31,6 +34,7 @@ def signals(year):
         out[ba]["aef_wk"]=g["aef"].values[k-168:-168]        # weekly seasonal naive
         ml=g["aef_ml"].values[k:]
         out[ba]["aef_ml"]=np.where(np.isnan(ml),out[ba]["aef_fc"],ml)  # learned day-ahead forecast
+        for c in LC: out[ba][c]=np.clip(g[c].interpolate(limit=3).ffill().bfill().values[k:],0,None)
         out[ba]["_idx"]=idx[k:]
     return out
 def philly():
