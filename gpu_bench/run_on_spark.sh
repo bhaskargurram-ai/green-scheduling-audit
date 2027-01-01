@@ -12,7 +12,7 @@ else
   IMG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -m1 'nvcr.io/nvidia/pytorch' || true)
   IMG=${IMG:-nvcr.io/nvidia/pytorch:25.10-py3}
   echo "== No local PyTorch with CUDA; using container $IMG (first pull can take a while)"
-  PYRUN="docker run --rm --gpus all --ipc=host -v $PWD:/w -v /sys/class/hwmon:/sys/class/hwmon:ro -w /w --hostname $HOST $IMG python"
+  PYRUN="docker run -i --rm --gpus all --ipc=host -v $PWD:/w -v /sys/class/hwmon:/sys/class/hwmon:ro -w /w --hostname $HOST $IMG python"
 fi
 echo "== Health check (30 s matmul): GPU power should rise well above idle"
 $PYRUN - <<'PY'
