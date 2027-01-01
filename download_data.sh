@@ -16,3 +16,11 @@ git -C data/traces/clusterdata sparse-checkout set cluster-trace-v2026-spot-gpu
 mkdir -p data/traces/supercloud
 curl -L -o data/traces/supercloud/slurm-log.csv \
   https://mit-supercloud-dataset.s3.amazonaws.com/datacenter-challenge/202201/slurm-log.csv
+# ---- v2 additions
+# Microsoft Philly DNN-training trace (ATC'19), via Git LFS media URL (~1 GB compressed)
+git clone --depth 1 https://github.com/msr-fiddle/philly-traces data/traces/philly-traces
+curl -L -o data/traces/philly-traces/trace-data.tar.gz https://media.githubusercontent.com/media/msr-fiddle/philly-traces/master/trace-data.tar.gz
+tar xzf data/traces/philly-traces/trace-data.tar.gz -C data/traces/philly-traces trace-data/cluster_job_log trace-data/cluster_machine_list
+# EPA AVERT v4.3 avoided emission rates (2017-2023)
+mkdir -p data/avert
+curl -L -o data/avert/avert_rates.xlsx https://www.epa.gov/system/files/documents/2024-04/avert_emission_rates_04-11-24_0.xlsx

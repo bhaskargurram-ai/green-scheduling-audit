@@ -49,3 +49,21 @@ Set `GSA_ROOT` to run from another directory.
 - MIT SuperCloud dataset: Samsi et al., HPEC 2021, licensed CC BY-NC-ND 4.0. Only derived aggregate results are included here.
 
 Code: MIT licence. Result tables and survey coding: CC BY 4.0.
+
+## Version 2 (extended audit)
+
+`code_v2/` extends the audit to all 35 qualifying US balancing authorities, seven grid years (2019-2025),
+seven GPU traces (adds Microsoft Philly), three day-ahead AEF forecasts (persistence, weekly naive,
+gradient-boosted), a temporal hold-out and an EPA AVERT check of the marginal signals, a
+pre-deployment diagnostic, and bootstrap re-accounting. Results are in `out_v2/`.
+
+```bash
+bash download_data.sh                          # now also fetches Philly and AVERT
+python code_v2/grid2.py && python code_v2/mef2.py   # 35 BAs, 2019-2025 signals
+python code_v2/philly_prep.py
+python code_v2/forecast2.py                    # learned AEF forecasts
+python code_v2/run2.py main                    # 24,010 simulations, ~7 min on 4 cores
+python code_v2/analyze2.py && python code_v2/mech2.py && python code_v2/val2.py
+python code_v2/boot2.py && python code_v2/tabs_v2.py && python code_v2/figs2.py
+```
+`gpu_bench/` (branch `gpu-bench`) measures GPU power and checkpoint/restore cost on real hardware.

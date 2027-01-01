@@ -5,3 +5,4 @@ out/sens/*.parquet
 out/sens/*.pkl
 __pycache__/
 *.log
+out_v2/red_main.csv
