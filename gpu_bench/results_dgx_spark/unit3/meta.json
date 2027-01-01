@@ -1,0 +1,25 @@
+{
+ "host": "unit3",
+ "platform": "Linux-7.0.0-1028-nvidia-aarch64-with-glibc2.39",
+ "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+ "start": 1798793339.3133616,
+ "args": {
+  "cmd": "run",
+  "out": "results/unit3",
+  "reps": 3,
+  "steady": 180,
+  "idle": 60,
+  "gap": 20,
+  "ckpt_dir": null,
+  "keep_ckpt": false,
+  "workloads": [
+   "lm124m_train",
+   "lm760m_train",
+   "cnn_train",
+   "lm760m_infer"
+  ]
+ },
+ "torch": "2.9.0a0+145a3a7bda.nv25.10",
+ "cuda": "13.0",
+ "gpu": "NVIDIA GB10"
+}

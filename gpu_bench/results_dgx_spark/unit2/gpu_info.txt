@@ -1,0 +1,13 @@
+Driver Version                                         : 580.196.07
+CUDA Version                                           : 13.0
+    Product Name                                       : NVIDIA GB10
+    Product Architecture                               : Blackwell
+    Clocks Event Reasons
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+        SW Thermal Slowdown                            : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 28321029855 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
